@@ -1,0 +1,814 @@
+{
+  "platform": "7now",
+  "operationCount": 13,
+  "operationIds": [
+    "7now-catalog",
+    "7now-categories",
+    "7now-category",
+    "7now-combo",
+    "7now-combos",
+    "7now-deals",
+    "7now-offers",
+    "7now-popular",
+    "7now-product",
+    "7now-promotion",
+    "7now-search",
+    "7now-stores",
+    "7now-suggest"
+  ],
+  "methods": {
+    "catalog": "7now-catalog",
+    "categories": "7now-categories",
+    "category": "7now-category",
+    "combo": "7now-combo",
+    "combos": "7now-combos",
+    "deals": "7now-deals",
+    "offers": "7now-offers",
+    "popular": "7now-popular",
+    "product": "7now-product",
+    "promotion": "7now-promotion",
+    "search": "7now-search",
+    "stores": "7now-stores",
+    "suggest": "7now-suggest"
+  },
+  "operations": {
+    "7now-catalog": {
+      "id": "7now-catalog",
+      "method": "GET",
+      "path": "/7now/catalog",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39226"
+        },
+        {
+          "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 40.747508
+        },
+        {
+          "description": "Accepted but inert -- see lat.",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -73.989099
+        },
+        {
+          "description": "Pagination offset, applied uniformly to every catalog section. Defaults to 0.",
+          "in": "query",
+          "name": "skip",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Max items returned per catalog section, 1-50. Defaults to 20.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-categories": {
+      "id": "7now-categories",
+      "method": "GET",
+      "path": "/7now/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        },
+        {
+          "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 40.712775
+        },
+        {
+          "description": "Accepted but inert -- see lat.",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -74.005973
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-category": {
+      "id": "7now-category",
+      "method": "GET",
+      "path": "/7now/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "subcategory",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39226"
+        },
+        {
+          "description": "Category id, from GET /7now/categories -- either a department or a merchandising shelf.",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "string",
+          "x-example": "48423"
+        },
+        {
+          "description": "Restrict to one subcategory group by exact name (from a prior call's subcategories[].name).",
+          "in": "query",
+          "name": "subcategory",
+          "type": "string",
+          "x-example": "Pizza"
+        },
+        {
+          "description": "Pagination offset, applied uniformly to every subcategory group. Defaults to 0.",
+          "in": "query",
+          "name": "skip",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Max items returned per subcategory group, 1-50. Defaults to 20.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-combo": {
+      "id": "7now-combo",
+      "method": "GET",
+      "path": "/7now/combo",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "promo_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Promotion id, from GET /7now/combos' combos[].promo_id.",
+          "in": "query",
+          "name": "promo_id",
+          "required": true,
+          "type": "string",
+          "x-example": "6a849a8fa1df2409010c719f"
+        },
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-combos": {
+      "id": "7now-combos",
+      "method": "GET",
+      "path": "/7now/combos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        },
+        {
+          "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 40.712775
+        },
+        {
+          "description": "Accepted but inert -- see lat.",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -74.005973
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-deals": {
+      "id": "7now-deals",
+      "method": "GET",
+      "path": "/7now/deals",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        },
+        {
+          "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 40.712775
+        },
+        {
+          "description": "Accepted but inert -- see lat.",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -74.005973
+        },
+        {
+          "description": "Pagination offset. Defaults to 0.",
+          "in": "query",
+          "name": "skip",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Max items returned, 1-100. Defaults to 20.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-offers": {
+      "id": "7now-offers",
+      "method": "GET",
+      "path": "/7now/offers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        },
+        {
+          "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 40.712775
+        },
+        {
+          "description": "Accepted but inert -- see lat.",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -74.005973
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-popular": {
+      "id": "7now-popular",
+      "method": "GET",
+      "path": "/7now/popular",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "vertical",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "convenience",
+            "restaurant",
+            "global"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores. Selects that store's regional index within the chosen vertical; omit for the vertical-wide list. Ignored by the restaurant vertical.",
+          "in": "query",
+          "name": "store_id",
+          "type": "string",
+          "x-example": "39226"
+        },
+        {
+          "description": "Which trending index to read. One of: convenience, restaurant, global. Defaults to convenience.",
+          "enum": [
+            "convenience",
+            "restaurant",
+            "global"
+          ],
+          "in": "query",
+          "name": "vertical",
+          "type": "string",
+          "x-example": "convenience"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-product": {
+      "id": "7now-product",
+      "method": "GET",
+      "path": "/7now/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW product id, from GET /7now/search, /7now/catalog or /7now/category.",
+          "in": "query",
+          "name": "product_id",
+          "required": true,
+          "type": "string",
+          "x-example": "178322-2-6-2"
+        },
+        {
+          "description": "7NOW store id, from GET /7now/stores. Selects the store whose price, availability and promotions the record carries. Defaults to 39226.",
+          "in": "query",
+          "name": "store_id",
+          "type": "string",
+          "x-example": "39226"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-promotion": {
+      "id": "7now-promotion",
+      "method": "GET",
+      "path": "/7now/promotion",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "promo_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Promotion id, from GET /7now/deals' items[].promos[].id.",
+          "in": "query",
+          "name": "promo_id",
+          "required": true,
+          "type": "string",
+          "x-example": "6a9746d488cc35e1bbff1584"
+        },
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39640"
+        },
+        {
+          "description": "Pagination offset. Defaults to 0.",
+          "in": "query",
+          "name": "skip",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Max items returned, 1-100. Defaults to 20.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-search": {
+      "id": "7now-search",
+      "method": "GET",
+      "path": "/7now/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "store_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "skip",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7NOW store id, from GET /7now/stores.",
+          "in": "query",
+          "name": "store_id",
+          "required": true,
+          "type": "string",
+          "x-example": "39226"
+        },
+        {
+          "description": "Keyword search term.",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "pizza"
+        },
+        {
+          "description": "Pagination offset. Defaults to 0.",
+          "in": "query",
+          "name": "skip",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "Max results returned, 1-50. Defaults to 20.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-stores": {
+      "id": "7now-stores",
+      "method": "GET",
+      "path": "/7now/stores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "address",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text delivery address, street, city and state, or postal code.",
+          "in": "query",
+          "name": "address",
+          "required": true,
+          "type": "string",
+          "x-example": "350 5th Ave, New York, NY"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "7now-suggest": {
+      "id": "7now-suggest",
+      "method": "GET",
+      "path": "/7now/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "vertical",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "convenience",
+            "restaurant",
+            "global"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search term, at least 3 characters.",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "chi"
+        },
+        {
+          "description": "Which search index to complete against. One of: convenience, restaurant, global. Defaults to convenience.",
+          "enum": [
+            "convenience",
+            "restaurant",
+            "global"
+          ],
+          "in": "query",
+          "name": "vertical",
+          "type": "string",
+          "x-example": "convenience"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

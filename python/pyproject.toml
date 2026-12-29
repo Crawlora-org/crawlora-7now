@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-7now"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted 7NOW API. Access store discovery, product catalogs, category and keyword search, deals, and availability."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "7now", "7now-api", "7now-scraper", "7now-data", "7now-store-discovery", "7now-product-catalogs", "7now-category-keyword-search", "7now-deals", "7now-availability"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=7now-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=7now-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-7now"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_7now"]
+
+[tool.setuptools.package-data]
+"crawlora_7now" = ["py.typed", "*.pyi"]

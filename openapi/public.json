@@ -1,0 +1,2840 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CatalogCategory": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "example": "48423",
+          "type": "string"
+        },
+        "name": {
+          "example": "Fresh Food",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CatalogItem": {
+      "properties": {
+        "age_restricted": {
+          "example": false,
+          "type": "boolean"
+        },
+        "brand": {
+          "example": "Hot Food Pizza",
+          "type": "string"
+        },
+        "calories": {
+          "example": "360",
+          "type": "string"
+        },
+        "category": {
+          "example": "Fresh Food",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "flavor_name": {
+          "example": "Pepperoni Pizza",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Large Pizza - Ultimate Pepperoni",
+          "type": "string"
+        },
+        "original_price_cents": {
+          "example": 1099,
+          "type": "integer"
+        },
+        "product_id": {
+          "example": "178322-2-6-2",
+          "type": "string"
+        },
+        "promo_description": {
+          "example": "On Sale $6.99",
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 699,
+          "type": "integer"
+        },
+        "subcategory": {
+          "example": "Pizza",
+          "type": "string"
+        },
+        "upc": {
+          "example": "00072180687340",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CatalogResponse": {
+      "properties": {
+        "active_items": {
+          "example": 2664,
+          "type": "integer"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/sevennow.CatalogCategory"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "out_of_stock_items": {
+          "example": 435,
+          "type": "integer"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/sevennow.CatalogSection"
+          },
+          "type": "array"
+        },
+        "skip": {
+          "example": 0,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CatalogSection": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "display_order": {
+          "example": 3,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.CatalogItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the shelf's own display title, e.g. \"Best Sellers\",\n\"$2 Deals\", \"What's New\". Upstream sends it on every section; it is\nthe only human-readable identifier a numeric section id has.",
+          "example": "$2 Deals",
+          "type": "string"
+        },
+        "section_id": {
+          "example": "48423",
+          "type": "string"
+        },
+        "total": {
+          "example": 200,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategoriesResponse": {
+      "properties": {
+        "count": {
+          "example": 25,
+          "type": "integer"
+        },
+        "departments": {
+          "description": "Departments are the store's permanent browsable departments.",
+          "items": {
+            "$ref": "#/definitions/sevennow.CategoryRef"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "shelves": {
+          "description": "Shelves are the merchandising rows the homepage currently features.\nThese rotate with promotions and seasons, so re-read them rather than\ncaching ids long-term.",
+          "items": {
+            "$ref": "#/definitions/sevennow.CategoryRef"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategoryItem": {
+      "properties": {
+        "age_restricted": {
+          "example": false,
+          "type": "boolean"
+        },
+        "available": {
+          "example": true,
+          "type": "boolean"
+        },
+        "available_quantity": {
+          "example": 100,
+          "type": "integer"
+        },
+        "calories": {
+          "example": "360",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Large Pizza - Ultimate Pepperoni",
+          "type": "string"
+        },
+        "price_cents": {
+          "example": 1299,
+          "type": "integer"
+        },
+        "product_id": {
+          "example": "178322-2-6-2",
+          "type": "string"
+        },
+        "promo_description": {
+          "example": "On Sale $6.99",
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 699,
+          "type": "integer"
+        },
+        "subcategory": {
+          "example": "Pizza",
+          "type": "string"
+        },
+        "upc": {
+          "example": "00052548537524",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategoryRef": {
+      "properties": {
+        "display_order": {
+          "description": "DisplayOrder is the shelf's position on the store homepage. Only\nmeaningful for shelves.",
+          "example": 18,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "example": "48395",
+          "type": "string"
+        },
+        "item_count": {
+          "description": "ItemCount is how many items the shelf holds upstream. Only populated\nfor shelves -- departments do not report a count here (use\nGET /7now/category's stats.total for those).",
+          "example": 25,
+          "type": "integer"
+        },
+        "kind": {
+          "description": "Kind is `department` for the store's permanent browsable departments\n(Drinks, Snacks, Fresh Food, ...) or `shelf` for a merchandising row\nthe homepage is currently featuring (\"$2 Deals\", \"What's New\").\nBoth are valid category_id values; shelves rotate, departments do not.",
+          "example": "department",
+          "type": "string"
+        },
+        "name": {
+          "example": "Drinks",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategoryResponse": {
+      "properties": {
+        "category_id": {
+          "example": "48423",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "skip": {
+          "example": 0,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/sevennow.CategoryStats"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/sevennow.CategorySubcategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategoryStats": {
+      "properties": {
+        "available": {
+          "example": 99,
+          "type": "integer"
+        },
+        "out_of_stock": {
+          "example": 22,
+          "type": "integer"
+        },
+        "percentage_available": {
+          "example": 82,
+          "type": "integer"
+        },
+        "total": {
+          "example": 121,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CategorySubcategory": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.CategoryItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Pizza",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.Combo": {
+      "properties": {
+        "available": {
+          "example": true,
+          "type": "boolean"
+        },
+        "bundle_id": {
+          "example": "B00037",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "7NOW Combo Builder SLIN 22 - $6.99 Pizza",
+          "type": "string"
+        },
+        "promo_id": {
+          "description": "PromoID is the promotion behind the bundle. Pass it to\nGET /7now/combo for the bundle's pick-one-from-each item groups, or\nto GET /7now/promotion for a flat list of every eligible item.",
+          "example": "6a849a8fa1df2409010c719f",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.ComboGroup": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_primary": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.DealItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Eligible Whole Pizzas",
+          "type": "string"
+        },
+        "quantity": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.ComboResponse": {
+      "properties": {
+        "count": {
+          "example": 1,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/sevennow.ComboGroup"
+          },
+          "type": "array"
+        },
+        "promo_id": {
+          "example": "6a849a8fa1df2409010c719f",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        },
+        "terms": {
+          "$ref": "#/definitions/sevennow.ComboTerms"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.ComboTerms": {
+      "properties": {
+        "description": {
+          "example": "Any Whole Pizza $6.99 each",
+          "type": "string"
+        },
+        "legal_terms": {
+          "type": "string"
+        },
+        "title": {
+          "example": "$6.99 Pizza",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.CombosResponse": {
+      "properties": {
+        "combos": {
+          "items": {
+            "$ref": "#/definitions/sevennow.Combo"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.DealItem": {
+      "properties": {
+        "age_restricted": {
+          "example": false,
+          "type": "boolean"
+        },
+        "available": {
+          "example": true,
+          "type": "boolean"
+        },
+        "available_quantity": {
+          "example": 5,
+          "type": "integer"
+        },
+        "brand": {
+          "example": "Ben & Jerry's",
+          "type": "string"
+        },
+        "calories": {
+          "example": "370",
+          "type": "string"
+        },
+        "category": {
+          "example": "Ice Cream",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "48396",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Ben & Jerry's Sundae Cookie Vermont-ster 14oz",
+          "type": "string"
+        },
+        "price_cents": {
+          "example": 999,
+          "type": "integer"
+        },
+        "product_id": {
+          "example": "191743-0-1",
+          "type": "string"
+        },
+        "promos": {
+          "items": {
+            "$ref": "#/definitions/sevennow.DealPromo"
+          },
+          "type": "array"
+        },
+        "subcategory": {
+          "example": "Ben & Jerry's",
+          "type": "string"
+        },
+        "upc": {
+          "example": "00076840004294",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.DealPromo": {
+      "properties": {
+        "expiration_date": {
+          "example": "10/27/2026",
+          "type": "string"
+        },
+        "id": {
+          "example": "6a9746d488cc35e1bbff1584",
+          "type": "string"
+        },
+        "long_description": {
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 700,
+          "type": "integer"
+        },
+        "promo_type": {
+          "example": "item",
+          "type": "string"
+        },
+        "short_description": {
+          "example": "On Sale $7",
+          "type": "string"
+        },
+        "start_date": {
+          "example": "09/01/2026",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.DealsResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.DealItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "skip": {
+          "example": 0,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/sevennow.DealsStats"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        },
+        "total": {
+          "example": 548,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.DealsStats": {
+      "properties": {
+        "available": {
+          "example": 503,
+          "type": "integer"
+        },
+        "out_of_stock": {
+          "example": 45,
+          "type": "integer"
+        },
+        "percentage_available": {
+          "example": 92,
+          "type": "integer"
+        },
+        "total": {
+          "example": 548,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.NutritionEntry": {
+      "properties": {
+        "name": {
+          "example": "Total Fat",
+          "type": "string"
+        },
+        "value": {
+          "example": "11.0Gram",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.NutritionGroup": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/sevennow.NutritionEntry"
+          },
+          "type": "array"
+        },
+        "group": {
+          "example": "fat",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.Offer": {
+      "properties": {
+        "button_text": {
+          "type": "string"
+        },
+        "description": {
+          "example": "Any Whole Pizza $6.99 each",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "legal_terms": {
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is upstream's internal campaign name, e.g.\n\"US_7NOW_$6.99 Pizza_(8/21/26-1/5/2027)\". It usually encodes the run\ndates, which the banner record does not carry as fields.",
+          "example": "US_7NOW_$6.99 Pizza_(8/21/26-1/5/2027)",
+          "type": "string"
+        },
+        "offer_id": {
+          "example": "6a8879a4478334ff62f902d9-sE4Q1s2116PXg7di5yN2tt-7NOW_WEB",
+          "type": "string"
+        },
+        "promo_ids": {
+          "description": "PromoIDs are the promotions this campaign points at. Usually one,\nbut a multi-product campaign (e.g. a brand takeover) genuinely\ncarries several -- upstream packs them into one comma-separated\nstring, which is split here so each id is individually usable. Pass\none to GET /7now/promotion for every item it covers, or to\nGET /7now/combo when the campaign advertises a bundle.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort_order": {
+          "example": 2,
+          "type": "integer"
+        },
+        "target_entity": {
+          "description": "TargetEntity is what tapping the banner opens, e.g. `promo_items` or\n`Category`. A campaign with no destination reports `none` upstream\nand is omitted here.",
+          "example": "promo_items",
+          "type": "string"
+        },
+        "target_id": {
+          "description": "TargetID is the entity the banner opens when it is not a promotion --\nfor a `Category` banner this is a category_id GET /7now/category\naccepts.",
+          "example": "48395",
+          "type": "string"
+        },
+        "target_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "$6.99 Pizza",
+          "type": "string"
+        },
+        "web_image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.OffersResponse": {
+      "properties": {
+        "count": {
+          "example": 4,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/sevennow.Offer"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.PopularResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "region": {
+          "description": "Region is upstream's own name for the index the terms came from,\ne.g. `NY_NE`, `W`, `SE`, or the vertical's own name when no store\nnarrowed it. It is the only signal upstream gives for which region a\nresult set covers.",
+          "example": "NY_NE",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        },
+        "suggestions": {
+          "example": [
+            "ice cream",
+            "coffee",
+            "pizza"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vertical": {
+          "description": "Vertical echoes back which index was read.",
+          "example": "convenience",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.ProductPromo": {
+      "properties": {
+        "expiration_date": {
+          "example": "01/05/2027",
+          "type": "string"
+        },
+        "id": {
+          "example": "6a849a8fa1df2409010c719f",
+          "type": "string"
+        },
+        "long_description": {
+          "example": "$6.99 Whole Pizza!",
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 699,
+          "type": "integer"
+        },
+        "short_description": {
+          "example": "On Sale $6.99",
+          "type": "string"
+        },
+        "start_date": {
+          "example": "08/21/2026",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.ProductResponse": {
+      "properties": {
+        "age_restricted": {
+          "example": false,
+          "type": "boolean"
+        },
+        "allergens": {
+          "description": "Allergens is upstream's allergen statement, e.g. \"CONTAINS MILK, SOY,\nWHEAT.\" Absent on products with no declared allergens.",
+          "example": "CONTAINS MILK, SOY, WHEAT.",
+          "type": "string"
+        },
+        "availability_message": {
+          "description": "AvailabilityMessage is upstream's own label, e.g. \"Available\".",
+          "example": "Available",
+          "type": "string"
+        },
+        "available": {
+          "example": true,
+          "type": "boolean"
+        },
+        "available_quantity": {
+          "example": 9,
+          "type": "integer"
+        },
+        "brand": {
+          "example": "Hot Food Pizza",
+          "type": "string"
+        },
+        "calories": {
+          "example": "360",
+          "type": "string"
+        },
+        "category": {
+          "example": "Fresh Food",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "48423",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "flavor_choices": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "flavor_name": {
+          "example": "Pepperoni Pizza",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ingredients": {
+          "description": "Ingredients is the declared ingredient list. Upstream splits it on\ncommas, so a parenthesised sub-list arrives as several entries.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limit_per_order": {
+          "example": 100,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Large Pizza - Ultimate Pepperoni",
+          "type": "string"
+        },
+        "nutrition": {
+          "items": {
+            "$ref": "#/definitions/sevennow.NutritionGroup"
+          },
+          "type": "array"
+        },
+        "nutrition_disclaimers": {
+          "description": "NutritionDisclaimers carries upstream's own RDI/daily-value notices.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price_cents": {
+          "example": 1099,
+          "type": "integer"
+        },
+        "product_id": {
+          "example": "178322-2-6-2",
+          "type": "string"
+        },
+        "promos": {
+          "items": {
+            "$ref": "#/definitions/sevennow.ProductPromo"
+          },
+          "type": "array"
+        },
+        "related_items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.RelatedProduct"
+          },
+          "type": "array"
+        },
+        "size_choices": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "size_value": {
+          "example": "1WholePizza",
+          "type": "string"
+        },
+        "slin": {
+          "example": "178322",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upc": {
+          "example": "00072180687340",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.PromotionDetail": {
+      "properties": {
+        "display_priority": {
+          "example": 2,
+          "type": "integer"
+        },
+        "expiration_date": {
+          "example": "2026-10-27T23:59:59.000Z",
+          "type": "string"
+        },
+        "id": {
+          "example": "6a9746d488cc35e1bbff1584",
+          "type": "string"
+        },
+        "long_description": {
+          "type": "string"
+        },
+        "mark_down_slins": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "US_7N_Ben & Jerry's Pints $7_(9/1/2026-10/27/2026) - FOR 7NOW",
+          "type": "string"
+        },
+        "offer_type": {
+          "example": "item_discount",
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 700,
+          "type": "integer"
+        },
+        "promo_type": {
+          "example": "item",
+          "type": "string"
+        },
+        "short_description": {
+          "example": "On Sale $7",
+          "type": "string"
+        },
+        "start_date": {
+          "example": "2026-09-01T00:00:00.000Z",
+          "type": "string"
+        },
+        "terms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.PromotionResponse": {
+      "properties": {
+        "count": {
+          "example": 14,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "example": false,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.DealItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "promo_id": {
+          "example": "6a9746d488cc35e1bbff1584",
+          "type": "string"
+        },
+        "promotion": {
+          "$ref": "#/definitions/sevennow.PromotionDetail"
+        },
+        "skip": {
+          "example": 0,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39640",
+          "type": "string"
+        },
+        "total": {
+          "example": 14,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.RelatedProduct": {
+      "properties": {
+        "brand": {
+          "example": "Hot Food Pizza",
+          "type": "string"
+        },
+        "calories": {
+          "example": "550",
+          "type": "string"
+        },
+        "category": {
+          "example": "Fresh Food",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "flavor_name": {
+          "example": "Sausage Breakfast Pizza",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Whole Breakfast Pizza - Sausage",
+          "type": "string"
+        },
+        "product_id": {
+          "example": "170776-1-8",
+          "type": "string"
+        },
+        "size_value": {
+          "example": "1WholePizza",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.SearchBrand": {
+      "properties": {
+        "brand_id": {
+          "example": "262b9206-d316-3cf8-9ccf-a06998c5c0a1",
+          "type": "string"
+        },
+        "brand_name": {
+          "example": "Pringles",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_sponsored": {
+          "example": false,
+          "type": "boolean"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "rank": {
+          "example": 25,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.SearchItem": {
+      "properties": {
+        "age_restricted": {
+          "example": false,
+          "type": "boolean"
+        },
+        "available": {
+          "example": true,
+          "type": "boolean"
+        },
+        "available_quantity": {
+          "example": 100,
+          "type": "integer"
+        },
+        "bundle_id": {
+          "example": "B00037",
+          "type": "string"
+        },
+        "calories": {
+          "example": "360",
+          "type": "string"
+        },
+        "category": {
+          "example": "Fresh Food",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "list_price_cents": {
+          "example": 1299,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Large Pizza - Ultimate Pepperoni",
+          "type": "string"
+        },
+        "price_cents": {
+          "example": 1099,
+          "type": "integer"
+        },
+        "product_id": {
+          "example": "178322-2-6-2",
+          "type": "string"
+        },
+        "product_type": {
+          "example": "product",
+          "type": "string"
+        },
+        "promo_description": {
+          "example": "On Sale $6.99",
+          "type": "string"
+        },
+        "promo_price_cents": {
+          "example": 699,
+          "type": "integer"
+        },
+        "subcategory": {
+          "example": "Pizza",
+          "type": "string"
+        },
+        "upc": {
+          "example": "00072180687340",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.SearchResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/sevennow.SearchBrand"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/sevennow.SearchItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "query": {
+          "example": "pizza",
+          "type": "string"
+        },
+        "skip": {
+          "example": 0,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        },
+        "total": {
+          "example": 100,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.Store": {
+      "properties": {
+        "address": {
+          "example": "866 6TH AVE",
+          "type": "string"
+        },
+        "alcohol_sale_hours": {
+          "description": "AlcoholSaleHours are the windows during which the store may sell\nalcohol, per day of week -- upstream's own encoding of the local\nlaw. A New York store, for instance, reports Sunday as two windows\n(00:00-02:00 and 08:00-23:59) and every other day as one.\n\nAn empty list means upstream publishes no windows for this store.\nThat is not the same as \"sells no alcohol\": Austin, TX stores return\nan empty list while New York stores return a full week.",
+          "items": {
+            "$ref": "#/definitions/sevennow.StoreAlcoholDay"
+          },
+          "type": "array"
+        },
+        "brand": {
+          "description": "Brand is the banner the store trades under. 7-Eleven operates\nseveral (Speedway, Stripes); every store measured so far reports\n\"7-Eleven\", so treat a different value as possible rather than\nimpossible.",
+          "example": "7-Eleven",
+          "type": "string"
+        },
+        "brand_logo_url": {
+          "type": "string"
+        },
+        "city": {
+          "example": "New York",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "county": {
+          "example": "New York County",
+          "type": "string"
+        },
+        "distance_miles": {
+          "example": 0.22,
+          "type": "number"
+        },
+        "dma": {
+          "description": "DMA is the Nielsen Designated Market Area the store sits in, e.g.\n\"New York Ny\", \"Austin Tx\". It groups stores by media market rather\nthan by state or county.",
+          "example": "New York Ny",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "latitude": {
+          "example": 40.747508,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -73.989099,
+          "type": "number"
+        },
+        "name": {
+          "example": "7-Eleven",
+          "type": "string"
+        },
+        "state": {
+          "example": "NY",
+          "type": "string"
+        },
+        "store_category": {
+          "example": "7now",
+          "type": "string"
+        },
+        "store_id": {
+          "example": "39226",
+          "type": "string"
+        },
+        "zip": {
+          "example": "10001",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.StoreAlcoholDay": {
+      "properties": {
+        "day": {
+          "example": "Sunday",
+          "type": "string"
+        },
+        "windows": {
+          "description": "Windows are that day's permitted selling periods. More than one\nmeans the day is split, as New York's Sunday rule does.",
+          "items": {
+            "$ref": "#/definitions/sevennow.StoreAlcoholWindow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.StoreAlcoholWindow": {
+      "properties": {
+        "end_time": {
+          "example": "2359",
+          "type": "string"
+        },
+        "start_time": {
+          "example": "0800",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.StoresResponse": {
+      "properties": {
+        "count": {
+          "example": 15,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "h3_index": {
+          "description": "H3Index is the Uber H3 cell (resolution 7) upstream assigns to the\nresolved address -- a stable geospatial key for grouping or caching\nlookups by area.",
+          "example": "872a100d2ffffff",
+          "type": "string"
+        },
+        "latitude": {
+          "example": 40.7480997,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -73.9849926,
+          "type": "number"
+        },
+        "query": {
+          "example": "350 5th Ave, New York, NY",
+          "type": "string"
+        },
+        "resolved_address": {
+          "example": "350 5th Ave, New York, NY 10118, USA",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stores": {
+          "items": {
+            "$ref": "#/definitions/sevennow.Store"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.SuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "query": {
+          "example": "chi",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "example": [
+            "chips ahoy",
+            "chips",
+            "chicken"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.catalogResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.CatalogResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.CategoriesResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.CategoryResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.comboResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.ComboResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.combosResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.CombosResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.dealsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.DealsResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.offersResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.OffersResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.popularResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.PopularResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.productResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.ProductResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.promotionResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.PromotionResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.SearchResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.storesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.StoresResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sevennow.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/sevennow.SuggestResponse"
+        },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/7now/catalog": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one 7NOW store's browsable category list, a paginated item listing per catalog section (each with real per-item pricing, active promotions, calories, UPC and image), and a live active/out-of-stock inventory count for that store. store_id comes from GET /7now/stores; lat and lon are accepted but inert (store_id alone selects the store). The catalog is genuinely store-scoped, not a national price list. skip/limit page every item section uniformly (limit is capped at 50, defaults to 20).",
+        "operationId": "7now-catalog",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39226"
+          },
+          {
+            "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 40.747508
+          },
+          {
+            "description": "Accepted but inert -- see lat.",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -73.989099
+          },
+          {
+            "description": "Pagination offset, applied uniformly to every catalog section. Defaults to 0.",
+            "in": "query",
+            "name": "skip",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Max items returned per catalog section, 1-50. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.catalogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one 7NOW store's live product catalog",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Enumerates every value GET /7now/category accepts for a store, so callers do not have to pull the full catalog to discover them. 7NOW has two disjoint id spaces behind that one parameter: `departments` are the store's 10 permanent browsable departments (Fresh Food, Drinks, Snacks, Candy, Ice Cream, Beer & Seltzer, Tobacco, Grocery, Household, Personal Care), and `shelves` are the merchandising rows the homepage currently features (\"$2 Deals\", \"What's New\", \"Only At 7-Eleven\", seasonal ones). Both work as category_id. Shelves rotate with promotions and seasons, so re-read them rather than caching ids long-term. store_id comes from GET /7now/stores; lat and lon are accepted but inert (store_id alone selects the store).",
+        "operationId": "7now-categories",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          },
+          {
+            "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 40.712775
+          },
+          {
+            "description": "Accepted but inert -- see lat.",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -74.005973
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every category id one 7NOW store accepts",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one 7NOW store's top-level category broken into its real subcategory groups (e.g. Fresh Food -> Pizza, Wings & Chicken Bites, Subs & Sandwiches, ...), each with its own paginated, priced item list and live availability, plus a category-wide availability summary. Complements GET /7now/catalog, whose per-category section is a single flat list -- this is the same data organized the way 7now.com's own category page groups it. store_id comes from GET /7now/stores and category_id from GET /7now/categories -- which accepts both the store's permanent departments and the merchandising shelves its homepage features, since 7NOW uses one parameter for two id spaces. An invalid or empty category_id returns a normal 200 with an empty subcategories array, not an error.",
+        "operationId": "7now-category",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39226"
+          },
+          {
+            "description": "Category id, from GET /7now/categories -- either a department or a merchandising shelf.",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "48423"
+          },
+          {
+            "description": "Restrict to one subcategory group by exact name (from a prior call's subcategories[].name).",
+            "in": "query",
+            "name": "subcategory",
+            "type": "string",
+            "x-example": "Pizza"
+          },
+          {
+            "description": "Pagination offset, applied uniformly to every subcategory group. Defaults to 0.",
+            "in": "query",
+            "name": "skip",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Max items returned per subcategory group, 1-50. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse one 7NOW store's category by subcategory",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/combo": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Expands one bundle deal into its structure: each pick-from group's name, how many items the shopper picks from it, and every eligible item with live pricing and availability -- e.g. the \"$6.99 Pizza\" bundle returns one group, \"Eligible Whole Pizzas\", holding six priced pizzas. Also returns the bundle's shopper-facing headline and full legal terms. promo_id comes from GET /7now/combos' combos[].promo_id, and store_id from GET /7now/stores. The upstream also accepts a plain item-discount promotion id but answers one with unnamed groups -- for those, GET /7now/promotion's flat item list is the right endpoint. An unknown promo_id returns 404.",
+        "operationId": "7now-combo",
+        "parameters": [
+          {
+            "description": "Promotion id, from GET /7now/combos' combos[].promo_id.",
+            "in": "query",
+            "name": "promo_id",
+            "required": true,
+            "type": "string",
+            "x-example": "6a849a8fa1df2409010c719f"
+          },
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.comboResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one 7NOW bundle deal's pick-from groups",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/combos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists every bundle deal a store offers -- 7NOW's combo-builder products, where a fixed price buys one item from each of several groups (e.g. \"$6.99 Pizza\", \"Bone In Wing Combo\"). GET /7now/search surfaces a combo only when a query happens to match one, so this is the only way to enumerate a store's bundles. Each entry carries the promotion id behind it: pass it to GET /7now/combo for the actual pick-from groups, or to GET /7now/promotion for a flat list of every eligible item. store_id comes from GET /7now/stores; lat and lon are accepted but inert (store_id alone selects the store).",
+        "operationId": "7now-combos",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          },
+          {
+            "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 40.712775
+          },
+          {
+            "description": "Accepted but inert -- see lat.",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -74.005973
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.combosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a 7NOW store's bundle deals",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/deals": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every currently discounted item in a store, paginated, each with the promotion driving the discount -- its id, shopper-facing description (\"2 for $4\", \"On Sale $7\"), promotional price where the offer has a single-unit one, and run dates. A busy store carries several hundred; the response also reports a store-wide availability summary across all of them before paging. This is the store-wide offers listing: the per-category browse endpoints surface promotions only for the items they happen to return, and pulling them all otherwise means walking the entire catalog. Pass a promos[].id to GET /7now/promotion to see every item that same promotion covers. store_id comes from GET /7now/stores; lat and lon are accepted but inert (store_id alone selects the store).",
+        "operationId": "7now-deals",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          },
+          {
+            "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 40.712775
+          },
+          {
+            "description": "Accepted but inert -- see lat.",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -74.005973
+          },
+          {
+            "description": "Pagination offset. Defaults to 0.",
+            "in": "query",
+            "name": "skip",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Max items returned, 1-100. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.dealsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every discounted item in one 7NOW store",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/offers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every promotional campaign a store currently advertises -- the headline, body copy, legal terms and artwork behind offers like \"$6.99 Pizza\" or \"2/$5 Gatorade 28oz\". This is campaign-level and complements the item-level views: GET /7now/deals answers \"which items are discounted and why\", while this answers \"what is this store advertising, and on what terms\". The full legal terms are available nowhere else. Each campaign points somewhere: promo_ids[] feed GET /7now/promotion (or GET /7now/combo when the campaign advertises a bundle), while a category campaign instead carries target_id, a category_id GET /7now/category accepts. store_id comes from GET /7now/stores; lat and lon are accepted but inert (store_id alone selects the store).",
+        "operationId": "7now-offers",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          },
+          {
+            "description": "Accepted but inert -- store_id alone selects the store; responses are byte-identical with any value or none. Forwarded upstream for fidelity with 7now.com's own client.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 40.712775
+          },
+          {
+            "description": "Accepted but inert -- see lat.",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -74.005973
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.offersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a 7NOW store's advertised promotional campaigns",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/popular": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the trending search terms 7NOW shows in its own search box. Two axes select the index and both matter. vertical picks the catalogue: `convenience` and `restaurant` return different terms for the same store, and `global` is the genuinely national cross-vertical list. store_id (from GET /7now/stores) then narrows to that store's region within the vertical -- a New York store returns index NY_NE, a Florida store SE, and omitting it returns the vertical-wide list. The restaurant vertical is the exception: it ignores store_id entirely, returning identical terms for every store. The response echoes back both the vertical and the regional index the terms came from.",
+        "operationId": "7now-popular",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores. Selects that store's regional index within the chosen vertical; omit for the vertical-wide list. Ignored by the restaurant vertical.",
+            "in": "query",
+            "name": "store_id",
+            "type": "string",
+            "x-example": "39226"
+          },
+          {
+            "description": "Which trending index to read. One of: convenience, restaurant, global. Defaults to convenience.",
+            "enum": [
+              "convenience",
+              "restaurant",
+              "global"
+            ],
+            "in": "query",
+            "name": "vertical",
+            "type": "string",
+            "x-example": "convenience"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.popularResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get 7NOW trending search terms",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one product's complete reference record: description, the full nutrition panel (serving size, calories, fat, cholesterol, sodium, carbohydrates, protein, vitamins and allergen \"contains\" list), the declared ingredient list, the allergen statement, size and flavor variants, related products, and any attached promotions. product_id comes from GET /7now/search, /7now/catalog or /7now/category. 7NOW serves product records per store, so the record also carries that store's price, availability and stock: store_id (from GET /7now/stores) picks the store and defaults to 39226. A product_id the store does not carry, or an unknown one, returns a 404.",
+        "operationId": "7now-product",
+        "parameters": [
+          {
+            "description": "7NOW product id, from GET /7now/search, /7now/catalog or /7now/category.",
+            "in": "query",
+            "name": "product_id",
+            "required": true,
+            "type": "string",
+            "x-example": "178322-2-6-2"
+          },
+          {
+            "description": "7NOW store id, from GET /7now/stores. Selects the store whose price, availability and promotions the record carries. Defaults to 39226.",
+            "in": "query",
+            "name": "store_id",
+            "type": "string",
+            "x-example": "39226"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one 7NOW product's full reference record",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/promotion": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Expands one promotion into every item it applies to in a store, plus the promotion's own offer type, terms, and run dates. GET /7now/deals reads discount-to-item (here is a discounted product, here is why); this reads it the other way round (here is an offer, here is everything it covers) -- e.g. a \"2 for $4\" tea promotion expands to all five flavours in it. promo_id comes from GET /7now/deals' items[].promos[].id, and store_id from GET /7now/stores. An unknown promo_id returns 404.",
+        "operationId": "7now-promotion",
+        "parameters": [
+          {
+            "description": "Promotion id, from GET /7now/deals' items[].promos[].id.",
+            "in": "query",
+            "name": "promo_id",
+            "required": true,
+            "type": "string",
+            "x-example": "6a9746d488cc35e1bbff1584"
+          },
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39640"
+          },
+          {
+            "description": "Pagination offset. Defaults to 0.",
+            "in": "query",
+            "name": "skip",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Max items returned, 1-100. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.promotionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every item one 7NOW promotion covers",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one 7NOW store's keyword search results: matching products and combo deals with current pricing (list price, everyday sale price, and any further active promotion), live availability, and a sponsored-brand facet list relevant to the query. store_id comes from GET /7now/stores. A query matching nothing returns a normal 200 with an empty items array, not an error.",
+        "operationId": "7now-search",
+        "parameters": [
+          {
+            "description": "7NOW store id, from GET /7now/stores.",
+            "in": "query",
+            "name": "store_id",
+            "required": true,
+            "type": "string",
+            "x-example": "39226"
+          },
+          {
+            "description": "Keyword search term.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "pizza"
+          },
+          {
+            "description": "Pagination offset. Defaults to 0.",
+            "in": "query",
+            "name": "skip",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Max results returned, 1-50. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search one 7NOW store's products",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/stores": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves a free-text delivery address, street, city and state, or postal code to the nearest 7NOW-enabled 7-Eleven stores, nearest first. Each store carries its store_id, address, coordinates, straight-line distance in miles from the resolved address, the banner it trades under, its Nielsen DMA, and its per-day alcohol sale windows -- upstream's own encoding of the local law, which is why a day can hold more than one window (a New York store's Sunday runs 0000-0200 and 0800-2359). An empty alcohol_sale_hours means upstream publishes no windows for that store, which is not the same as it selling no alcohol. The response also carries the Uber H3 cell for the resolved address. Use store_id with GET /7now/catalog, /7now/categories, /7now/deals, /7now/offers or /7now/combos to browse that store. An address that cannot be geocoded, or one with no nearby 7NOW coverage, returns a 404.",
+        "operationId": "7now-stores",
+        "parameters": [
+          {
+            "description": "Free-text delivery address, street, city and state, or postal code.",
+            "in": "query",
+            "name": "address",
+            "required": true,
+            "type": "string",
+            "x-example": "350 5th Ave, New York, NY"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.storesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find 7NOW delivery stores near an address",
+        "tags": [
+          "7now"
+        ]
+      }
+    },
+    "/7now/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns search-term completions for a partial query, e.g. \"chi\" -> \"chips ahoy\", \"chips\", \"chicken\". No store is required. q must be at least 3 characters -- shorter values return a typed invalid-param error, matching upstream's own enforced minimum. vertical selects which search index to complete against, and the indexes are materially different rather than variations on one list: for \"chi\", `convenience` answers \"chips ahoy, chips, chicken wings\" while `restaurant` answers \"chipotle, chinese food, chili\". `global` is a sparse cross-vertical index -- many prefixes legitimately return no suggestions there.",
+        "operationId": "7now-suggest",
+        "parameters": [
+          {
+            "description": "Partial search term, at least 3 characters.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "chi"
+          },
+          {
+            "description": "Which search index to complete against. One of: convenience, restaurant, global. Defaults to convenience.",
+            "enum": [
+              "convenience",
+              "restaurant",
+              "global"
+            ],
+            "in": "query",
+            "name": "vertical",
+            "type": "string",
+            "x-example": "convenience"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/sevennow.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get 7NOW search-term suggestions",
+        "tags": [
+          "7now"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "7now"
+    }
+  ]
+}

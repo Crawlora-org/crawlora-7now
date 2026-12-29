@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/7now",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted 7NOW API. Access store discovery, product catalogs, category and keyword search, deals, and availability.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=7now-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-7now/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "7now", "7now-api", "7now-scraper", "7now-data", "7now-store-discovery", "7now-product-catalogs", "7now-category-keyword-search", "7now-deals", "7now-availability"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-7now",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

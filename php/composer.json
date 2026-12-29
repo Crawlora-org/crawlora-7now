@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/7now",
+  "description": "PHP client for Crawlora's hosted 7NOW API. Access store discovery, product catalogs, category and keyword search, deals, and availability.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "7now",
+    "7now-api",
+    "7now-scraper",
+    "7now-data",
+    "7now-store-discovery",
+    "7now-product-catalogs",
+    "7now-category-keyword-search",
+    "7now-deals",
+    "7now-availability"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\SevenNow\\": "src/Crawlora/SevenNow/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\SevenNow\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=7now-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-7now",
+    "docs": "https://github.com/Crawlora-org/crawlora-7now/blob/main/php/README.md"
+  }
+}
